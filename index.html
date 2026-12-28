@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFP40443: API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+
+    <button type="button" id="btnCheck">
+        Check Server
+    </button>
+
+    <p id="result">Not checked yet.</p>
+
+    <script>
+    // Asynchronous request: the page does not reload
+    document.getElementById('btnCheck').addEventListener('click', async function() {
+        const result = document.getElementById('result');
+
+        try {
+            const response = await fetch('api_test.php');
+            const data = await response.json();
+
+            result.textContent = `${data.message} PHP ${data.server.php}, ${data.time}`;
+        } catch (error) {
+            result.textContent = 'Failed. Check Apache and use http://localhost.';
+        }
+    });
+    </script>
+</body>
+</html>
